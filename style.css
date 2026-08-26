@@ -1,0 +1,828 @@
+/* ==========================================================================
+   MOOD SYNC — DESIGN SYSTEM & BASE STYLES
+   Visual identity: botanical, warm, analog, nostalgic, editorial, calm.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FIXED BRAND COLOR PALETTE (EXACT RGB VALUES — DO NOT ALTER)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Non-negotiable brand colors */
+  --olive-petal: rgb(163, 163, 128);    /* #A3A380 - Deep visual tone */
+  --golden-clover: rgb(215, 206, 147);  /* #D7CE93 - Highlight */
+  --artic-daisy: rgb(239, 235, 224);    /* #EFEBE0 - Main Background */
+  --rose-blush: rgb(216, 164, 143);     /* #D8A48F - Primary warm accent */
+  --peach-blossom: rgb(187, 135, 136);  /* #BB8788 - Secondary accent */
+
+  /* Semantic UI tokens derived from the five colors */
+  --color-bg: var(--artic-daisy);
+  --color-bg-deep: rgb(233, 228, 215);
+  --color-surface: rgba(255, 255, 255, 0.62);
+  --color-surface-elevated: rgba(255, 255, 255, 0.86);
+  --color-surface-tint: rgba(163, 163, 128, 0.08);
+  --color-surface-hover: rgba(215, 206, 147, 0.25);
+
+  --color-text-main: rgb(44, 44, 38);
+  --color-text-muted: rgb(105, 105, 92);
+  --color-text-light: rgb(145, 145, 130);
+
+  --color-border: rgba(163, 163, 128, 0.35);
+  --color-border-subtle: rgba(163, 163, 128, 0.18);
+  --color-border-focus: var(--rose-blush);
+
+  --color-accent: var(--rose-blush);
+  --color-accent-secondary: var(--peach-blossom);
+  --color-highlight: var(--golden-clover);
+  --color-deep: var(--olive-petal);
+
+  /* Spotify's own brand green — used ONLY on the connect affordance,
+     never as a Mood Sync interface color. */
+  --spotify-green: #1DB954;
+
+  /* Dynamic mood-reactive lighting (written by mood.js) */
+  --mood-aura-1: rgba(216, 164, 143, 0.2);
+  --mood-aura-2: rgba(215, 206, 147, 0.2);
+  --mood-aura-3: rgba(187, 135, 136, 0.15);
+  --mood-energy-rate: 1;
+
+  /* Typography */
+  --font-editorial: 'Newsreader', 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Spacing system (8pt baseline) */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-fast: 150ms var(--ease-out-soft);
+  --transition-base: 280ms var(--ease-out-soft);
+  --transition-smooth: 500ms var(--ease-out-soft);
+  --transition-turntable: 750ms cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Elevation — warm shadows, never neutral grey */
+  --shadow-subtle: 0 2px 8px rgba(44, 44, 38, 0.04);
+  --shadow-card: 0 8px 24px rgba(44, 44, 38, 0.06), 0 1px 2px rgba(44, 44, 38, 0.04);
+  --shadow-elevated: 0 16px 40px rgba(44, 44, 38, 0.1), 0 2px 6px rgba(44, 44, 38, 0.04);
+  --shadow-vinyl: 0 32px 70px rgba(44, 44, 38, 0.22), 0 8px 20px rgba(44, 44, 38, 0.1);
+  --shadow-contact: 0 2px 6px rgba(44, 44, 38, 0.28);
+
+  --max-width-content: 1320px;
+  --max-width-editorial: 960px;
+  --header-height: 72px;
+  --mobile-rail-height: 0px;
+  --mini-player-height: 80px;
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESETS & BOX MODEL
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--mobile-rail-height) + var(--space-lg));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color var(--transition-smooth);
+}
+
+/* Analog paper grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(var(--mood-aura-1) 1px, transparent 1px),
+                    radial-gradient(var(--mood-aura-2) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity var(--transition-smooth);
+}
+
+/* Atmospheric ambient room aura */
+.ambient-aura {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.ambient-aura-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  transition: transform 3s ease, opacity 2s ease, background-color 2s ease;
+}
+
+.ambient-aura-1 {
+  width: 60vw;
+  height: 60vw;
+  top: -10%;
+  left: 10%;
+  background: radial-gradient(circle, var(--mood-aura-1) 0%, transparent 70%);
+  animation: floatSlow 24s ease-in-out infinite alternate;
+}
+
+.ambient-aura-2 {
+  width: 50vw;
+  height: 50vw;
+  bottom: 10%;
+  right: -5%;
+  background: radial-gradient(circle, var(--mood-aura-2) 0%, transparent 70%);
+  animation: floatSlow2 32s ease-in-out infinite alternate;
+}
+
+@keyframes floatSlow {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, 6%) scale(1.05); }
+  100% { transform: translate(-3%, -4%) scale(0.95); }
+}
+
+@keyframes floatSlow2 {
+  0% { transform: translate(0, 0) scale(0.95); }
+  50% { transform: translate(-5%, -4%) scale(1.08); }
+  100% { transform: translate(3%, 5%) scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   3. TYPOGRAPHY — editorial display, sans interface, mono for data only
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--color-text-main);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+
+h4 {
+  font-size: 1.05rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+p {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-deep);
+  margin-bottom: var(--space-xs);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.subsection-title {
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.editorial-tagline {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--color-text-muted);
+}
+
+/* Monospace is reserved for measured data: BPM, durations, timestamps, keys. */
+.mono,
+.kbd-hint,
+.track-tech-meta,
+.playback-timestamps,
+.gauge-value,
+.pstat-value,
+.history-time,
+.history-duration,
+.queue-duration,
+.result-duration,
+.speed-badge,
+.deck-status-led,
+.focus-time-display {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   4. LAYOUT CONTAINERS
+   -------------------------------------------------------------------------- */
+.app-container {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  padding-bottom: calc(var(--mini-player-height) + var(--space-3xl));
+}
+
+.section-container {
+  padding: var(--space-5xl) 0;
+  border-top: 1px solid var(--color-border-subtle);
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: var(--space-2xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.section-title-wrap { max-width: 560px; }
+
+.section-title {
+  margin-top: var(--space-2xs);
+  margin-bottom: var(--space-xs);
+}
+
+.section-desc {
+  font-size: 1.02rem;
+  max-width: 52ch;
+}
+
+/* Sections settle in as they arrive — once each, and never for
+   readers who have asked for less motion. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px) scale(0.995);
+  transition: opacity 700ms var(--ease-out-soft), transform 700ms var(--ease-out-soft);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS, INPUTS & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 0.95rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+              border-color var(--transition-fast), transform var(--transition-fast),
+              box-shadow var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-md);
+  z-index: 200;
+  background: var(--artic-daisy);
+  color: var(--color-text-main);
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-deep);
+  text-decoration: none;
+  font-weight: 600;
+  transition: top var(--transition-base);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+.btn-primary {
+  background-color: var(--color-deep);
+  color: var(--artic-daisy);
+  padding: 10px 22px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(44, 44, 38, 0.12);
+}
+
+.btn-primary:hover {
+  background-color: rgb(140, 140, 105);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(44, 44, 38, 0.16);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  font-size: 0.88rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-deep);
+}
+
+.btn-secondary.active {
+  background-color: var(--color-deep);
+  border-color: var(--color-deep);
+  color: var(--artic-daisy);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+  flex-shrink: 0;
+}
+
+.btn-icon:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border);
+}
+
+.btn-icon.active {
+  background-color: var(--color-deep);
+  color: var(--artic-daisy);
+  border-color: var(--color-deep);
+}
+
+.btn-ghost {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.btn-ghost:hover {
+  color: var(--color-text-main);
+  background-color: var(--color-surface-tint);
+}
+
+/* Spotify's mark and green appear only here, on the connect action. */
+.btn-spotify {
+  background-color: var(--spotify-green);
+  color: #fff;
+}
+
+.btn-spotify:hover {
+  background-color: #1aa64b;
+}
+
+.spotify-glyph {
+  vertical-align: -3px;
+  color: var(--spotify-green);
+}
+
+/* --------------------------------------------------------------------------
+   6. HEADER & NAVIGATION
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(239, 235, 224, 0.82);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid var(--color-border-subtle);
+  z-index: 100;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.header-inner {
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  color: var(--color-text-main);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.brand-symbol {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-disc {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--olive-petal), rgb(60, 60, 50));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-disc-center {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--rose-blush);
+  border: 1.5px solid var(--artic-daisy);
+}
+
+.brand-text {
+  font-family: var(--font-editorial);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand-text span {
+  font-style: italic;
+  color: var(--peach-blossom);
+}
+
+/* Navigation takes the centre; utilities are pushed right. */
+.site-nav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  /* Scrolls rather than pushing the header wider when space runs short. */
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar { display: none; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  list-style: none;
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nav-link:hover { color: var(--color-text-main); }
+
+.nav-link.active {
+  color: var(--color-text-main);
+  background-color: var(--color-surface-elevated);
+  box-shadow: var(--shadow-subtle);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+/* Between the phone rail and a roomy desktop the wordmark is the first
+   thing that can go; the disc still identifies the app. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .brand-text { display: none; }
+
+  .connection-chip-label { max-width: 84px; }
+}
+
+/* Compact mobile navigation — a replacement, not a disappearance. */
+.mobile-nav-rail {
+  display: none;
+  gap: var(--space-2xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 var(--space-md) var(--space-xs);
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-nav-rail::-webkit-scrollbar { display: none; }
+
+.mobile-nav-rail .nav-link {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+}
+
+.mobile-nav-rail .nav-link.active {
+  border-color: var(--color-border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   7. CONNECTION CHIP — one dot, two words
+   -------------------------------------------------------------------------- */
+.connection-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.connection-chip:hover {
+  border-color: var(--color-deep);
+  background-color: var(--color-surface-hover);
+}
+
+.connection-chip-label {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.connection-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--color-text-light);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.connection-dot[data-state="demo"] { background-color: var(--color-deep); }
+
+.connection-dot[data-state="connected"] {
+  background-color: var(--rose-blush);
+  box-shadow: 0 0 0 3px rgba(216, 164, 143, 0.22);
+}
+
+.connection-dot[data-state="idle"] { background-color: var(--golden-clover); }
+
+.connection-dot[data-state="error"] { background-color: var(--peach-blossom); }
+
+.connection-dot[data-state="connecting"],
+.connection-dot[data-state="syncing"] {
+  background-color: var(--golden-clover);
+  animation: connectionPulse 1.4s var(--ease-in-out-soft) infinite;
+}
+
+@keyframes connectionPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   8. UTILITY MENU — progressive disclosure for secondary controls
+   -------------------------------------------------------------------------- */
+.utility-menu-wrap {
+  position: relative;
+}
+
+.utility-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 230px;
+  padding: var(--space-2xs);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+  z-index: 120;
+}
+
+.utility-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.utility-item {
+  width: 100%;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  color: var(--color-text-main);
+  text-align: left;
+}
+
+.utility-item:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.kbd-hint {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(163, 163, 128, 0.15);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   9. BADGES & UTILITIES
+   -------------------------------------------------------------------------- */
+.badge-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+  white-space: nowrap;
+}
+
+.badge-mood.is-unavailable {
+  color: var(--color-text-light);
+  background-color: transparent;
+  border-style: dashed;
+}
+
+.badge-mood-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.empty-note {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.empty-note--tight { padding: var(--space-xs) 0; }
+
+.grid-span { grid-column: 1 / -1; }
+
+/* Elements toggled with the `hidden` attribute must stay hidden even when a
+   component rule gives them a display value. */
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Spotify artwork is always shown whole — contained, never cropped. */
+.is-spotify-art {
+  object-fit: contain;
+  background-color: var(--color-bg-deep);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

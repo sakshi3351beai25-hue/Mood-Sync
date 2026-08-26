@@ -1,0 +1,2815 @@
+/* ==========================================================================
+   MOOD SYNC — COMPONENT STYLES
+   Pure CSS3 + Flexbox + CSS Grid (No external UI libraries)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO TURNTABLE SECTION
+   -------------------------------------------------------------------------- */
+.turntable-hero {
+  min-height: calc(100vh - var(--header-height) - 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-3xl) 0 var(--space-4xl);
+  position: relative;
+}
+
+/* The deck is the hero: it takes the larger column and the eye first. */
+.turntable-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--space-4xl);
+  align-items: center;
+  width: 100%;
+}
+
+/* Turntable Deck Unit */
+.turntable-deck-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  /* Explicit width is load-bearing. As a grid item with `margin: 0 auto`
+     (see the tablet breakpoint) this box stops stretching and sizes to its
+     content — and the deck inside is `container-type: inline-size`, so it
+     contributes no intrinsic width and the whole deck collapses. */
+  width: 100%;
+}
+
+.turntable-deck {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  background:
+    radial-gradient(120% 90% at 30% 8%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(239, 235, 224, 0.92) 55%, rgba(224, 219, 205, 0.95) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  /* Cast shadow, rim light, and an inner floor shadow so the plinth has body. */
+  box-shadow:
+    var(--shadow-vinyl),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -6px 14px rgba(163, 163, 128, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  padding: var(--space-xl);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: box-shadow var(--transition-smooth), transform var(--transition-smooth);
+  /* Everything inside the deck is sized in cqw, so the whole mechanism scales
+     as one object from a 320px phone to a 620px desktop plinth. */
+  container-type: inline-size;
+  container-name: deck;
+}
+
+/* Contact shadow: the deck sits on a surface rather than floating. */
+.turntable-deck-container::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 68%;
+  height: 26px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(44, 44, 38, 0.22) 0%, rgba(44, 44, 38, 0) 70%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Deck Wood / Bezel Inset Detail */
+.turntable-deck::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border-radius: calc(var(--radius-xl) - 6px);
+  border: 1px dashed var(--color-border-subtle);
+  pointer-events: none;
+}
+
+/* Power & RPM Indicator badge on Deck */
+.deck-speed-switch {
+  position: absolute;
+  bottom: 5cqw;
+  left: 5cqw;
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+}
+
+.speed-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.speed-badge.active {
+  background: var(--color-deep);
+  color: var(--artic-daisy);
+  border-color: var(--color-deep);
+}
+
+.deck-status-led {
+  position: absolute;
+  top: 5cqw;
+  left: 5cqw;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.led-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-text-light);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.led-dot.playing {
+  background-color: var(--rose-blush);
+  box-shadow: 0 0 8px var(--rose-blush);
+}
+
+/* Platter Plinth */
+.turntable-platter {
+  width: 74cqw;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #3a3a36 0%, #262622 55%, #171714 100%);
+  position: relative;
+  /* Machined rim, recessed well, and the shadow the platter throws into it. */
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 4px #46463f,
+    inset 0 0 0 8px #22221f,
+    inset 0 3px 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.turntable-platter:active {
+  cursor: grabbing;
+}
+
+/* Vinyl Disc */
+.vinyl-record {
+  width: 95%;
+  height: 95%;
+  border-radius: 50%;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, 
+    #1b1b19 0%,
+    #252522 18%,
+    #181816 20%,
+    #2c2c28 35%,
+    #181816 37%,
+    #2a2a26 55%,
+    #181816 57%,
+    #282824 75%,
+    #141412 100%
+  );
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85), 0 4px 14px rgba(0, 0, 0, 0.34);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+/* Fine concentric groove texture — many hairlines, not a few rings. */
+.vinyl-record::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 0.5px,
+    rgba(0, 0, 0, 0.16) 1px,
+    rgba(0, 0, 0, 0.16) 2.5px
+  );
+  opacity: 0.75;
+  pointer-events: none;
+  mask-image: radial-gradient(circle, transparent 17%, #000 20%, #000 99%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle, transparent 17%, #000 20%, #000 99%, transparent 100%);
+}
+
+/* Rotating state */
+.vinyl-record.is-spinning {
+  animation: vinylRotate 2.4s linear infinite;
+}
+
+.vinyl-record.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes vinylRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Vinyl Specular Light Refraction Grooves */
+.vinyl-record::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 45deg,
+    rgba(255, 255, 255, 0.08) 0deg,
+    transparent 35deg,
+    transparent 145deg,
+    rgba(255, 255, 255, 0.08) 180deg,
+    transparent 215deg,
+    transparent 325deg,
+    rgba(255, 255, 255, 0.08) 360deg
+  );
+  pointer-events: none;
+}
+
+/* Vinyl Concentric Audio Grooves */
+.vinyl-grooves {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.vinyl-grooves::before {
+  content: '';
+  position: absolute;
+  inset: 24px;
+  border-radius: 50%;
+  border: 1px dotted rgba(255, 255, 255, 0.05);
+}
+
+.vinyl-grooves::after {
+  content: '';
+  position: absolute;
+  inset: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Center Label */
+.vinyl-center-label {
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--artic-daisy);
+  border: 3px solid #141412;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  /* Type is positioned around the centre hole rather than flowing through it. */
+  padding: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.label-artwork-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.22;
+  filter: saturate(1.15);
+  transition: opacity var(--transition-smooth);
+}
+
+/* Spotify tracks get the typographic label rather than cropped cover art. */
+.label-artwork-bg.is-typographic {
+  background-image:
+    repeating-linear-gradient(-45deg, rgba(163, 163, 128, 0.09) 0 2px, transparent 2px 7px) !important;
+  opacity: 0.55;
+}
+
+.label-text-side {
+  font-family: var(--font-mono);
+  font-size: clamp(0.4rem, 1.45cqw, 0.58rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-deep);
+  position: absolute;
+  top: 9%;
+  left: 3%;
+  right: 3%;
+  z-index: 1;
+}
+
+.label-text-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(0.5rem, 1.95cqw, 0.78rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: absolute;
+  bottom: 23%;
+  left: 7%;
+  right: 7%;
+  z-index: 1;
+}
+
+.label-text-artist {
+  font-family: var(--font-sans);
+  font-size: clamp(0.4rem, 1.45cqw, 0.6rem);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-muted);
+  position: absolute;
+  bottom: 10%;
+  left: 7%;
+  right: 7%;
+  z-index: 1;
+}
+
+/* A small label cannot carry three lines legibly; drop the artist there. */
+@container deck (max-width: 430px) {
+  .label-text-artist { display: none; }
+
+  .label-text-title { bottom: 15%; }
+}
+
+/* Center Spindle */
+.center-spindle {
+  width: 2.9cqw;
+  height: 2.9cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #c4c4be 50%, #60605a 100%);
+  border: 1px solid #40403c;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   TONEARM ASSEMBLY & NEEDLE SEEKING
+   -------------------------------------------------------------------------- */
+/* The angle is written by turntable.js as a custom property, so the spring
+   integrator and the CSS tracking transition can share one transform. */
+.tonearm-assembly {
+  position: absolute;
+  top: 3.75cqw;
+  right: 5.83cqw;
+  width: 22.92cqw;
+  height: 60.42cqw;
+  z-index: 10;
+  transform-origin: 50% 15.52%;
+  transform: rotate(var(--tonearm-angle, 0deg));
+  transition: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Following the groove inward: a slow linear drift matched to the 1s tick. */
+.tonearm-assembly.is-tracking {
+  transition: transform 1.08s linear;
+}
+
+.tonearm-assembly.is-returning {
+  transition: none;
+}
+
+.tonearm-assembly.is-dragging {
+  cursor: grabbing;
+  transition: none !important;
+}
+
+/* Lift: the headshell rises a hair off the record before the arm travels. */
+.tonearm-assembly .tonearm-headshell,
+.tonearm-assembly .tonearm-wand {
+  transition: transform 220ms var(--ease-out-soft), box-shadow 220ms var(--ease-out-soft);
+}
+
+.tonearm-assembly.is-lifted .tonearm-wand {
+  transform: rotate(-4deg) translateY(-2px);
+}
+
+.tonearm-assembly.is-lifted .tonearm-headshell {
+  transform: rotate(24deg) translateY(-4px);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.28);
+}
+
+.tonearm-assembly.is-lifted .needle-stylus {
+  opacity: 0.75;
+}
+
+/* Tonearm Base & Pivot Gimbal */
+.tonearm-base {
+  position: absolute;
+  top: 4.17cqw;
+  left: 6.25cqw;
+  width: 10.42cqw;
+  height: 10.42cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #ffffff 0%, #d8d8d0 40%, #909085 100%);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15), inset 0 2px 3px rgba(255,255,255,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tonearm-pivot-screw {
+  width: 4.17cqw;
+  height: 4.17cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, #55554f 0%, #2a2a26 100%);
+  border: 1px solid #909085;
+}
+
+/* Tonearm Counterweight (Rear) */
+.tonearm-counterweight {
+  position: absolute;
+  top: -2.08cqw;
+  left: 8.75cqw;
+  width: 5.42cqw;
+  height: 7.5cqw;
+  border-radius: 4px;
+  background: linear-gradient(to right, #40403a 0%, #686860 50%, #30302b 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Tonearm Tube / Wand (Slight Classic S-Curve) */
+.tonearm-wand {
+  position: absolute;
+  top: 9.38cqw;
+  left: 10.83cqw;
+  width: 1.46cqw;
+  height: 40.63cqw;
+  background: linear-gradient(to right, #e8e8e2 0%, #ffffff 40%, #a8a89f 100%);
+  box-shadow: -2px 4px 8px rgba(0, 0, 0, 0.18);
+  border-radius: 4px;
+  transform-origin: top center;
+  transform: rotate(-4deg);
+}
+
+/* Tonearm Headshell & Cartridge */
+.tonearm-headshell {
+  position: absolute;
+  bottom: 0;
+  left: -1.88cqw;
+  width: 5.21cqw;
+  height: 10cqw;
+  background: linear-gradient(135deg, #2b2b27 0%, #151513 100%);
+  border-radius: 3px 3px 6px 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transform: rotate(24deg);
+  transform-origin: top center;
+}
+
+.cartridge-accent {
+  position: absolute;
+  bottom: 0.83cqw;
+  left: 0.63cqw;
+  right: 0.63cqw;
+  height: 1.67cqw;
+  background-color: var(--rose-blush);
+  border-radius: 2px;
+}
+
+.needle-stylus {
+  position: absolute;
+  bottom: -0.83cqw;
+  left: 2.08cqw;
+  width: 0.83cqw;
+  height: 1.25cqw;
+  background: linear-gradient(to bottom, #d8d8d0, #ffffff);
+  border-radius: 0 0 2px 2px;
+  transition: opacity 200ms var(--ease-out-soft);
+}
+
+/* The small dark pool where the stylus meets the record. */
+.needle-stylus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 12px;
+  height: 5px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+
+/* Tonearm Rest Stand (Rest Position) */
+.tonearm-rest {
+  position: absolute;
+  top: 18.75cqw;
+  right: 10.42cqw;
+  width: 3.33cqw;
+  height: 6.25cqw;
+  border-radius: 5px;
+  background: linear-gradient(to right, #b9b9b0 0%, #dedeD6 45%, #a8a89f 100%);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 3px 6px rgba(44, 44, 38, 0.16),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+/* The cradle notch the arm settles into. */
+.tonearm-rest::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 6px;
+  border-radius: 0 0 4px 4px;
+  background: rgba(44, 44, 38, 0.35);
+  box-shadow: inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Needle Drag Tooltip */
+.tonearm-drag-tooltip {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-deep);
+  color: var(--artic-daisy);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+  box-shadow: var(--shadow-subtle);
+}
+
+.tonearm-assembly:hover .tonearm-drag-tooltip,
+.tonearm-assembly.is-dragging .tonearm-drag-tooltip {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO TRACK DETAILS & MAIN CONTROLS (RIGHT COLUMN)
+   -------------------------------------------------------------------------- */
+/* Hierarchy here is deliberate and uneven: the title dominates, the artist
+   is clearly secondary, album metadata is tertiary, and the technical
+   readouts are the quietest thing on the panel. */
+.turntable-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.track-meta-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.now-playing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-deep);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pulse-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--rose-blush);
+  animation: pulseBeat 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseBeat {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.4); opacity: 0.4; }
+}
+
+.current-track-title {
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  color: var(--color-text-main);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  margin-bottom: var(--space-2xs);
+}
+
+.current-track-artist-line {
+  margin: 0;
+}
+
+.current-track-artist {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--color-text-muted);
+  display: inline-block;
+}
+
+.current-track-album {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin-top: var(--space-2xs);
+}
+
+.current-track-album em {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.album-year {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-text-light);
+}
+
+/* Smallest tier: measured values, monospace, easy to skip past. */
+.track-tech-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  padding-top: var(--space-2xs);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.track-tech-meta.is-unknown {
+  opacity: 0.65;
+}
+
+/* Hero Mood Summary Pill */
+/* Not an analytics card — a quiet band of the environment reacting to mood. */
+.hero-mood-pill {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background:
+    linear-gradient(100deg, var(--mood-aura-1) 0%, transparent 62%),
+    var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  transition: background var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.hero-mood-pill.is-unavailable {
+  border-left-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.hero-mood-pill.is-estimate {
+  border-left-style: dashed;
+  border-left-color: var(--color-deep);
+}
+
+.hero-mood-source {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-deep);
+  padding: 2px 8px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.hero-mood-source[data-mood-source="library"] {
+  border-style: solid;
+}
+
+.hero-mood-name {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-deep);
+}
+
+.hero-mood-desc {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* Progress & Scrubbing Bar */
+.playback-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scrub-bar-container {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.scrub-bar-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-surface-tint);
+  border-radius: var(--radius-full);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.scrub-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, var(--golden-clover), var(--rose-blush));
+  border-radius: var(--radius-full);
+  transition: width 0.1s linear;
+}
+
+.scrub-bar-handle {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--artic-daisy);
+  border: 2.5px solid var(--color-deep);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  pointer-events: none;
+}
+
+.scrub-bar-container:hover .scrub-bar-handle,
+.scrub-bar-container:focus-within .scrub-bar-handle {
+  opacity: 1;
+}
+
+.playback-timestamps {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+/* Main Transport Control Buttons */
+.playback-controls-row {
+  display: flex;
+  align-items: center;
+  /* Wrapping matters: nine controls plus a volume slider will not fit the
+     narrower info column at 1280px, and must not push the page sideways. */
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+/* Circular controls keep their shape even when the row runs out of room. */
+.btn-transport,
+.btn-play-hero {
+  flex-shrink: 0;
+}
+
+.btn-play-hero {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--color-deep);
+  color: var(--artic-daisy);
+  border: none;
+  box-shadow: 0 6px 20px rgba(44, 44, 38, 0.18);
+  font-size: 1.4rem;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-play-hero:hover {
+  transform: scale(1.06);
+  background-color: rgb(135, 135, 100);
+  box-shadow: 0 8px 24px rgba(44, 44, 38, 0.24);
+}
+
+.btn-play-hero:active {
+  transform: scale(0.96);
+}
+
+.btn-transport {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+  font-size: 1.1rem;
+}
+
+.btn-transport:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border);
+  transform: translateY(-1px);
+}
+
+.btn-transport.active {
+  background-color: rgba(216, 164, 143, 0.2);
+  color: var(--rose-blush);
+  border-color: var(--rose-blush);
+}
+
+/* Volume Control Slider */
+.volume-control-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-left: auto;
+  min-width: 0;
+}
+
+/* The slider shrinks before it ever forces the row wider. */
+.volume-slider {
+  flex: 0 1 auto;
+  min-width: 60px;
+
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 5px;
+  background: var(--color-surface-tint);
+  border-radius: var(--radius-full);
+  outline: none;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-deep);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-deep);
+  cursor: pointer;
+  border: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. REALTIME MOOD ENGINE & GAUGES
+   -------------------------------------------------------------------------- */
+.mood-gauges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.mood-gauge-card {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.gauge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.gauge-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-deep);
+}
+
+.gauge-value {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.gauge-meter-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-surface-tint);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.gauge-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-smooth);
+}
+
+.fill-energy {
+  background: linear-gradient(to right, var(--golden-clover), var(--rose-blush));
+}
+
+.fill-valence {
+  background: linear-gradient(to right, var(--peach-blossom), var(--golden-clover));
+}
+
+.fill-tempo {
+  background: linear-gradient(to right, var(--olive-petal), var(--rose-blush));
+}
+
+.gauge-caption {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. 2D INTERACTIVE MOOD MAP (VALENCE VS ENERGY)
+   -------------------------------------------------------------------------- */
+.mood-map-container {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.mood-map-grid-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 380px;
+  background: radial-gradient(circle at 50% 50%, rgba(215, 206, 147, 0.15) 0%, rgba(239, 235, 224, 0.5) 100%);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Quadrant Axes & Grid Lines */
+.map-axis-x {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.map-axis-y {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background-color: var(--color-border);
+}
+
+.map-quadrant-label {
+  position: absolute;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.label-top-left { top: 16px; left: 20px; }
+.label-top-right { top: 16px; right: 20px; }
+.label-bottom-left { bottom: 16px; left: 20px; }
+.label-bottom-right { bottom: 16px; right: 20px; }
+
+/* Interactive Track Points on Mood Map */
+.map-track-node {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--rose-blush);
+  border: 2px solid var(--artic-daisy);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+  z-index: 10;
+}
+
+.map-track-node:hover {
+  transform: translate(-50%, -50%) scale(1.6);
+  background-color: var(--color-deep);
+  box-shadow: 0 4px 12px rgba(44, 44, 38, 0.3);
+  z-index: 20;
+}
+
+.map-track-node.active-now {
+  background-color: var(--golden-clover);
+  border-color: var(--color-deep);
+  box-shadow: 0 0 0 4px rgba(215, 206, 147, 0.4), 0 4px 10px rgba(0,0,0,0.2);
+  animation: mapNodePulse 2s infinite ease-in-out;
+}
+
+@keyframes mapNodePulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1.2); }
+  50% { transform: translate(-50%, -50%) scale(1.4); }
+}
+
+/* Floating Mood Map Node Hover Tooltip */
+.map-node-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-deep);
+  color: var(--artic-daisy);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-elevated);
+  transition: opacity var(--transition-fast);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.map-node-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--color-deep);
+}
+
+.map-track-node:hover .map-node-tooltip {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   5. MOOD JOURNEY SESSION TIMELINE
+   -------------------------------------------------------------------------- */
+.mood-journey-wrap {
+  margin-top: var(--space-xl);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+}
+
+.journey-svg-container {
+  width: 100%;
+  height: 140px;
+  position: relative;
+}
+
+.journey-svg-line {
+  fill: none;
+  stroke: var(--rose-blush);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.journey-svg-area {
+  fill: url(#journeyGradient);
+  opacity: 0.35;
+}
+
+/* --------------------------------------------------------------------------
+   6. MOOD RECOMMENDATIONS ROW
+   -------------------------------------------------------------------------- */
+.recommendations-chips {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-top: var(--space-md);
+}
+
+.btn-mood-filter {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+  transition: all var(--transition-fast);
+}
+
+.btn-mood-filter:hover,
+.btn-mood-filter.active {
+  background-color: var(--color-deep);
+  color: var(--artic-daisy);
+  border-color: var(--color-deep);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   7. DIGITAL VINYL RECORD SHELF (COLLECTION)
+   -------------------------------------------------------------------------- */
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-xl);
+}
+
+.record-sleeve-card {
+  position: relative;
+  cursor: pointer;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sleeve-visual-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.record-sleeve-card:hover .sleeve-visual-wrap {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Record Card Sleeve Front Cover */
+.sleeve-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--olive-petal);
+}
+
+/* Sliding Vinyl Disc on Hover */
+.sleeve-sliding-vinyl {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 96%;
+  height: 96%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #20201d 0%, #11110f 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+  transition: transform var(--transition-base) cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-sleeve-card:hover .sleeve-sliding-vinyl {
+  transform: translateX(42px) rotate(45deg);
+}
+
+.sleeve-vinyl-label {
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  background: var(--golden-clover);
+  border: 2px solid #11110f;
+}
+
+.sleeve-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sleeve-album-title {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  line-height: 1.2;
+}
+
+.sleeve-album-artist {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. ARTISTS SECTION & ARTIST SHARE CARDS
+   -------------------------------------------------------------------------- */
+.artists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-xl);
+}
+
+.artist-profile-card {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.artist-profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.artist-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.artist-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--golden-clover);
+}
+
+.artist-name-wrap h3 {
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+}
+
+.artist-genre-tag {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.artist-top-tracks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.artist-track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  transition: background-color var(--transition-fast);
+}
+
+.artist-track-item:hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* --------------------------------------------------------------------------
+   9. LISTENING PERSONALITY & HISTORY
+   -------------------------------------------------------------------------- */
+.personality-card {
+  background: linear-gradient(135deg, rgba(215, 206, 147, 0.25) 0%, rgba(216, 164, 143, 0.25) 100%), var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+  margin-bottom: var(--space-3xl);
+}
+
+.personality-badge {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-deep);
+  font-weight: 700;
+}
+
+.personality-title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  margin: var(--space-xs) 0;
+}
+
+.personality-summary {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-text-main);
+}
+
+.personality-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.pstat-box {
+  background: var(--color-surface-elevated);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.pstat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.pstat-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+/* History Timeline List */
+.history-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto auto auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.history-item:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border);
+  transform: translateX(4px);
+}
+
+.history-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   10. PERSISTENT DOCKED BOTTOM MINI-PLAYER
+   -------------------------------------------------------------------------- */
+.mini-player-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--mini-player-height);
+  background-color: rgba(239, 235, 224, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -4px 20px rgba(44, 44, 38, 0.08);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-lg);
+  transition: transform var(--transition-base);
+}
+
+.mini-player-inner {
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  /* minmax(0, …) on the flexible tracks: without it a long track title
+     refuses to shrink and pushes the bar wider than the viewport. */
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr) minmax(0, 280px);
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.mini-track-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.mini-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.mini-text-wrap {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mini-track-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-track-artist {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.mini-center-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-buttons-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.mini-scrub-bar {
+  width: 100%;
+  max-width: 420px;
+  height: 4px;
+  background: var(--color-surface-tint);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mini-scrub-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--color-deep);
+  border-radius: var(--radius-full);
+}
+
+.mini-actions-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+}
+
+/* --------------------------------------------------------------------------
+   11. QUEUE DRAWER & MODAL SYSTEM
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(44, 44, 38, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+  padding: var(--space-md);
+}
+
+.modal-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-vinyl);
+  width: 100%;
+  max-width: 640px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.95) translateY(10px);
+  transition: transform var(--transition-base) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.modal-overlay.is-active .modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.modal-header {
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: var(--space-xl);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Queue List and Reordering Buttons */
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.queue-item {
+  display: grid;
+  grid-template-columns: 36px 48px 1fr auto auto;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  transition: background-color var(--transition-fast);
+}
+
+.queue-item.is-current {
+  border-color: var(--rose-blush);
+  background: rgba(216, 164, 143, 0.15);
+}
+
+.queue-reorder-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.btn-reorder {
+  padding: 2px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.btn-reorder:hover {
+  color: var(--color-text-main);
+}
+
+/* --------------------------------------------------------------------------
+   12. FOCUS MODE & WIND DOWN OVERLAY
+   -------------------------------------------------------------------------- */
+.focus-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-bg);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth);
+  padding: var(--space-2xl);
+}
+
+.focus-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.focus-timer-ring-wrap {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.focus-timer-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.focus-timer-track {
+  fill: none;
+  stroke: var(--color-surface-tint);
+  stroke-width: 6;
+}
+
+.focus-timer-progress {
+  fill: none;
+  stroke: var(--rose-blush);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 816;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.focus-time-display {
+  font-family: var(--font-mono);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.focus-presets-row {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+/* --------------------------------------------------------------------------
+   13. COMMAND PALETTE (CMD + K)
+   -------------------------------------------------------------------------- */
+.palette-input-wrap {
+  padding: var(--space-md) var(--space-xl);
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.palette-input {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  color: var(--color-text-main);
+}
+
+.palette-results-list {
+  list-style: none;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: var(--space-sm);
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color var(--transition-fast);
+}
+
+.palette-item:hover,
+.palette-item.is-selected {
+  background-color: var(--color-surface-hover);
+}
+
+.palette-shortcut-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   14. SHAREABLE MOOD & ARTIST CARDS
+   -------------------------------------------------------------------------- */
+.share-card-preview {
+  background: var(--artic-daisy);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-vinyl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.share-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.share-artwork-hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
+}
+
+.share-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.share-metric-box {
+  background: var(--color-surface-elevated);
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.share-actions-row {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   15. PLAYER CUSTOMIZER (THEME)
+   -------------------------------------------------------------------------- */
+.theme-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-md);
+}
+
+.theme-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.theme-preset-btn:hover,
+.theme-preset-btn.active {
+  border-color: var(--color-deep);
+  box-shadow: 0 4px 12px rgba(44, 44, 38, 0.1);
+  transform: translateY(-2px);
+}
+
+.theme-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.8), 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* ==========================================================================
+   16. SPOTIFY CONNECTION SURFACE
+   The quietest part of the interface on purpose: Spotify is the data
+   connection, not the visual identity.
+   ========================================================================== */
+
+/* Connection states in the hero — an intentional empty state, never a
+   broken-looking player. */
+.playback-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+  background: var(--color-surface);
+}
+
+.playback-notice[data-state="error"] {
+  border-style: solid;
+  border-color: var(--peach-blossom);
+}
+
+.playback-notice-title {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+}
+
+.playback-notice-text {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  flex: 1 1 220px;
+}
+
+.playback-notice-action {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  text-decoration: underline;
+  text-decoration-color: var(--rose-blush);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Album artwork tile: Spotify art shown whole, uncropped, attributed. */
+.album-art-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.album-art-tile img {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.album-art-tile figcaption {
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+  max-width: 15ch;
+  line-height: 1.35;
+}
+
+/* ---- Connection panel ---- */
+.modal-dialog--connection { max-width: 560px; }
+
+.conn-state-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.conn-state-row--inline {
+  padding: 0;
+  border: none;
+  align-items: center;
+}
+
+.conn-state-row .connection-dot { margin-top: 7px; }
+.conn-state-row--inline .connection-dot { margin-top: 0; }
+
+.conn-state-title {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.conn-state-sub {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.conn-para {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: var(--space-md) 0;
+}
+
+.conn-para--tight { margin: var(--space-xs) 0; }
+
+.conn-message {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding: var(--space-xs) var(--space-sm);
+  border-left: 2px solid var(--golden-clover);
+  background: var(--color-surface-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-top: var(--space-sm);
+}
+
+.conn-section {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.conn-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-deep);
+  margin-bottom: var(--space-sm);
+}
+
+/* Every requested scope, explained in plain language before authorising. */
+.conn-scope-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.conn-scope {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.conn-scope-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.conn-scope-reason {
+  grid-column: 1 / 2;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.conn-scope-code {
+  grid-row: 1 / 3;
+  grid-column: 2 / 3;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.conn-form { display: block; }
+
+.conn-redirect-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-surface-tint);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.conn-redirect-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-deep);
+}
+
+.conn-redirect-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-main);
+  word-break: break-all;
+}
+
+.conn-input-row {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.conn-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.conn-note,
+.conn-hint {
+  font-size: 0.76rem;
+  color: var(--color-text-light);
+  margin-top: var(--space-xs);
+}
+
+.conn-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.conn-profile-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+}
+
+.conn-profile-avatar--empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-hover);
+  font-family: var(--font-editorial);
+  font-size: 1.4rem;
+  color: var(--color-deep);
+}
+
+.conn-profile-meta { flex: 1; min-width: 0; }
+
+.conn-profile-name {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.conn-profile-link { flex-shrink: 0; }
+
+.conn-toggle-row { padding-bottom: var(--space-xs); }
+
+.conn-toggle {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-sm);
+  align-items: start;
+  cursor: pointer;
+}
+
+.conn-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.conn-toggle-track {
+  width: 40px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-tint);
+  border: 1px solid var(--color-border);
+  position: relative;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+  margin-top: 2px;
+}
+
+.conn-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--artic-daisy);
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--transition-base);
+}
+
+.conn-toggle input:checked + .conn-toggle-track {
+  background: var(--color-deep);
+  border-color: var(--color-deep);
+}
+
+.conn-toggle input:checked + .conn-toggle-track .conn-toggle-knob {
+  transform: translateX(18px);
+}
+
+.conn-toggle input:focus-visible + .conn-toggle-track {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.conn-toggle-copy strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 2px;
+}
+
+.conn-toggle-copy span {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.conn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+}
+
+.conn-disconnect { color: var(--peach-blossom); }
+
+.conn-attribution {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--color-text-light);
+}
+
+.conn-attribution a { color: var(--color-text-muted); }
+
+/* ==========================================================================
+   17. SHARED PATTERNS — tabs, rows, toast, empty states
+   ========================================================================== */
+.modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: 0 var(--space-lg) var(--space-sm);
+}
+
+.modal-status {
+  padding: 0 var(--space-lg) var(--space-xs);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.modal-status.is-error { color: var(--peach-blossom); }
+
+.modal-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.modal-group-title { margin-top: var(--space-lg); }
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.modal-footer:empty { display: none; }
+
+.modal-dialog--palette { max-width: 580px; }
+.modal-dialog--share { max-width: 480px; }
+.modal-dialog--narrow { max-width: 460px; }
+.modal-dialog--album { max-width: 600px; }
+
+.filter-row,
+.range-tabs {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.result-group-heading {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-deep);
+  padding: var(--space-md) 0 var(--space-2xs);
+}
+
+.result-group-heading:first-child { padding-top: 0; }
+
+.result-row { cursor: pointer; }
+.result-row--link { text-decoration: none; color: inherit; }
+
+.result-play-glyph {
+  color: var(--color-deep);
+  font-size: 0.75rem;
+}
+
+.result-thumb,
+.queue-thumb,
+.history-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.result-thumb.is-round,
+.history-thumb.is-round { border-radius: 50%; }
+
+.result-thumb--empty,
+.queue-thumb--empty,
+.history-thumb--empty,
+.sleeve-cover-img--empty,
+.mini-thumb--empty {
+  display: inline-block;
+  background:
+    repeating-linear-gradient(-45deg, rgba(163, 163, 128, 0.16) 0 3px, transparent 3px 9px),
+    var(--color-surface-tint);
+}
+
+.result-meta,
+.queue-meta,
+.history-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.result-title,
+.queue-title,
+.history-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-sub,
+.queue-sub,
+.history-sub {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-duration,
+.queue-duration,
+.history-duration,
+.history-time {
+  font-size: 0.76rem;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.result-open {
+  font-size: 0.76rem;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.search-load-more {
+  margin: var(--space-md) auto 0;
+  display: block;
+}
+
+.queue-group-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+.queue-now-block .queue-group-label { margin-top: 0; }
+
+.queue-now-glyph { color: var(--rose-blush); font-size: 0.8rem; }
+
+.queue-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+}
+
+.queue-row-actions { display: flex; gap: var(--space-2xs); }
+
+.queue-scope-note {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--space-xs);
+  line-height: 1.5;
+}
+
+/* Toast */
+.moodsync-toast {
+  position: fixed;
+  bottom: calc(var(--mini-player-height) + 20px);
+  right: var(--space-lg);
+  max-width: min(360px, calc(100vw - 2 * var(--space-lg)));
+  background: var(--color-text-main);
+  color: var(--artic-daisy);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow-elevated);
+  z-index: 400;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.moodsync-toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   18. MOOD SECTION REFINEMENTS
+   ========================================================================== */
+.mood-source-note {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-lg);
+  border-left: 2px dashed var(--color-deep);
+  background: var(--color-surface-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.gauge-unit {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-text-light);
+  margin-left: 4px;
+}
+
+.gauge-value.is-unknown { color: var(--color-text-light); }
+
+.gauge-meter-track.is-unknown {
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.mood-map-head,
+.mood-journey-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.mood-map-head p,
+.mood-journey-head p { font-size: 0.9rem; }
+
+.mood-flow-wrap { margin-top: var(--space-md); }
+
+.map-node-metrics {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--golden-clover);
+}
+
+/* A live Spotify track earns a distinct, temporary marker on the plane. */
+.map-track-node.is-live {
+  border-style: dashed;
+  cursor: default;
+}
+
+/* ==========================================================================
+   19. SPOTIFY TOP ARTISTS & PERSONALITY ENRICHMENT
+   ========================================================================== */
+.spotify-artists-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+}
+
+.spotify-artist-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.spotify-artist-card:hover {
+  border-color: var(--color-deep);
+  transform: translateY(-2px);
+}
+
+.spotify-artist-rank {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+}
+
+.spotify-artist-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.spotify-artist-avatar--empty {
+  display: inline-block;
+  background: var(--color-surface-tint);
+}
+
+.spotify-artist-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.spotify-artist-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spotify-artist-genre {
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.personality-spotify-block {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.top-items-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.top-items-range {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+}
+
+.top-artists-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+.top-artist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-elevated);
+  text-decoration: none;
+  color: inherit;
+  font-size: 0.82rem;
+  transition: border-color var(--transition-fast);
+}
+
+.top-artist-chip:hover { border-color: var(--color-deep); }
+
+.top-artist-chip img,
+.top-artist-initial {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.top-artist-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-hover);
+  font-size: 0.75rem;
+}
+
+.top-tracks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.top-track-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.top-track-rank {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-light);
+}
+
+.top-track-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.top-track-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-track-artist {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   20. TIMELINE, COLLECTION & ARTIST TWEAKS
+   ========================================================================== */
+.timeline-wrap { margin-top: var(--space-2xl); }
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.timeline-source {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+}
+
+.sleeve-album-meta {
+  font-size: 0.76rem;
+  color: var(--color-text-light);
+}
+
+.sleeve-badge {
+  margin-top: var(--space-2xs);
+  width: fit-content;
+  font-size: 0.62rem;
+}
+
+.artist-bio {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.artist-mood-badge {
+  margin-top: var(--space-2xs);
+  font-size: 0.62rem;
+}
+
+.artist-releases-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-deep);
+  margin-bottom: var(--space-xs);
+}
+
+.artist-track-duration {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+
+.album-modal-head {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.album-modal-cover {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.album-modal-desc {
+  font-size: 0.92rem;
+  margin-bottom: var(--space-xs);
+}
+
+/* ==========================================================================
+   21. SHARE CARD, FOCUS & MINI PLAYER TWEAKS
+   ========================================================================== */
+.share-brand { font-size: 1.1rem; }
+
+.share-artwork-hero--empty {
+  background:
+    repeating-linear-gradient(-45deg, rgba(163, 163, 128, 0.16) 0 4px, transparent 4px 12px),
+    var(--color-surface-tint);
+}
+
+.share-metric-label {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-deep);
+}
+
+.share-metric-box strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.share-mood-source {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.share-actions-row .btn-primary { flex: 1; }
+
+.focus-close {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+}
+
+.focus-track-meta {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.focus-track-meta p { font-style: italic; }
+
+.controls-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--color-border-subtle);
+  margin: 0 var(--space-2xs);
+}
+
+.mini-thumb--empty { border-radius: var(--radius-sm); }
+
+.mini-expand { font-size: 0.8rem; padding: 6px 14px; }
+
+.shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.shortcuts-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.shortcuts-list dt { font-size: 0.9rem; }
+
+/* --------------------------------------------------------------------------
+   CENTRE LABEL FINISHES (turntable customiser)
+   -------------------------------------------------------------------------- */
+.vinyl-center-label[data-label-style="minimal"] {
+  background: var(--artic-daisy);
+}
+
+.vinyl-center-label[data-label-style="minimal"] .label-artwork-bg {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(215, 206, 147, 0.55) 0 18%, transparent 19%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 6px, rgba(163, 163, 128, 0.14) 6px 7px) !important;
+  opacity: 0.9;
+}
+
+.vinyl-center-label[data-label-style="olive"] {
+  background: var(--olive-petal);
+}
+
+.vinyl-center-label[data-label-style="olive"] .label-artwork-bg {
+  background-image: none !important;
+  opacity: 0;
+}
+
+.vinyl-center-label[data-label-style="olive"] .label-text-side {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.vinyl-center-label[data-label-style="olive"] .label-text-title {
+  color: var(--artic-daisy);
+}
+
+.vinyl-center-label[data-label-style="olive"] .label-text-artist {
+  color: rgba(239, 235, 224, 0.7);
+}
