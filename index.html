@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mood Sync — See the Mood Behind Your Music</title>
+  <meta name="description" content="Interactive digital vinyl listening environment combined with data-driven music mood visualization.">
+
+  <!-- Dark mode is set before the first paint, so a dark page never flashes light -->
+  <script>
+    try {
+      var mode = (JSON.parse(localStorage.getItem('moodsync_theme_settings')) || {}).mode;
+      if (mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) { /* the light theme */ }
+  </script>
+
+  <!-- Fonts: a heavy friendly grotesk, a soft italic serif for the second voice, mono readouts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@1,400;1,500&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- The scenery photograph arrives with the page -->
+  <link rel="preload" as="image" href="/assets/meadow-lake.jpg">
+</head>
+<body>
+  <!-- Outside the React root so dialogs never make it inert: polite announcements -->
+  <div id="liveAnnouncer" class="visually-hidden" role="status" aria-live="polite"></div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

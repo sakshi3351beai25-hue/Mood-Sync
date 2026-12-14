@@ -1,0 +1,143 @@
+/* ==========================================================================
+   DARK: the same valley by moonlight
+   The page reads its colours from tokens, so most of dark mode is this first block: ink and
+   cream trade places and the glass darkens what's behind it instead of brightening it. Below it
+   are the few objects with colours of their own. Set by state/appearance.js.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sky-deep: rgb(156, 204, 255);
+  --sky-mist: rgb(22, 36, 58);
+  --honey: rgb(246, 205, 112);
+  --cream: rgb(19, 28, 44);
+  --ink: rgb(243, 240, 230);
+  --ink-soft: rgb(212, 217, 226);
+  --ink-faint: rgb(188, 196, 209);
+  --rose-ink: rgb(255, 168, 148);
+  --smoke: var(--on-scene);
+
+  --glass: rgba(12, 20, 36, 0.36);
+  --glass-strong: rgba(12, 20, 36, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(26px) saturate(1.25) brightness(0.8);
+
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-elevated: rgb(31, 43, 64);
+  --color-surface-tint: rgba(156, 204, 255, 0.12);
+  --color-surface-hover: rgb(46, 62, 90);
+  --color-border: rgba(255, 255, 255, 0.2);
+  --color-border-subtle: rgba(255, 255, 255, 0.11);
+
+  --chart-energy: rgb(116, 178, 255);
+  --chart-valence: rgb(240, 186, 82);
+
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-elevated: 0 22px 54px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* The photograph, dimmed, until the scenery draws its own night */
+[data-theme="dark"] body,
+[data-theme="dark"] .scenery.is-fallback {
+  background: linear-gradient(rgba(6, 12, 28, 0.66), rgba(6, 12, 28, 0.66)), rgb(10, 20, 24) url('/assets/meadow-lake.jpg') center 30% / cover no-repeat fixed;
+}
+
+/* Glass sheets: a faint moonlit edge instead of a bright one */
+[data-theme="dark"] .section-container:not(.turntable-hero) {
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+[data-theme="dark"] .hero-window {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-edge);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .turntable-hero .turntable-info-panel {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* The deck in smoked glass */
+[data-theme="dark"] .turntable-deck {
+  background: linear-gradient(160deg, rgba(156, 204, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0.16) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) brightness(0.85);
+  backdrop-filter: blur(18px) saturate(1.2) brightness(0.85);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+[data-theme="dark"] .turntable-deck::before {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .turntable-platter {
+  background: radial-gradient(circle, rgb(120, 130, 148) 0%, rgb(92, 102, 122) 78%, rgb(70, 80, 100) 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 3px rgba(255, 255, 255, 0.22), inset 0 0 0 7px rgba(20, 30, 48, 0.4);
+}
+
+[data-theme="dark"] .speed-badge:not(.active) {
+  background: rgba(12, 20, 36, 0.6);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .btn-primary:not(:disabled):hover,
+[data-theme="dark"] .btn-play-hero:hover {
+  background-color: rgb(255, 228, 140);
+}
+
+[data-theme="dark"] .btn-transport.active,
+[data-theme="dark"] .meter-track {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Mood colours were dark-ringed for light paper; on dark they need a light ring */
+[data-theme="dark"] .mood-swatch {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="dark"] .kbd-hint {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .mood-map-grid-wrap {
+  background: linear-gradient(180deg, rgba(60, 92, 140, 0.35) 0%, rgba(120, 96, 50, 0.28) 100%);
+}
+
+[data-theme="dark"] .modal-overlay {
+  background-color: rgba(4, 9, 20, 0.6);
+}
+
+[data-theme="dark"] .share-card-preview {
+  background: linear-gradient(160deg, rgb(30, 48, 76) 0%, var(--cream) 60%, rgb(58, 50, 34) 100%);
+}
+
+[data-theme="dark"] .toast {
+  border-color: transparent;
+  box-shadow: var(--shadow-elevated);
+}
+
+[data-theme="dark"] .toast-close {
+  color: inherit;
+}
+
+[data-theme="dark"] .toast.is-error .toast-text::before {
+  background: rgb(190, 62, 42);
+}
+
+/* Chart lines that were drawn in pale or inked hairlines */
+[data-theme="dark"] .session-grid { stroke: rgba(255, 255, 255, 0.14); }
+[data-theme="dark"] .session-ghost { stroke: rgba(255, 255, 255, 0.28); }
+[data-theme="dark"] .session-cross { stroke: rgba(255, 255, 255, 0.4); }
+[data-theme="dark"] .session-dot { stroke: rgb(19, 28, 44); }
+
+/* Without blur there is nothing to soften the valley, so the glass goes nearly solid */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="dark"] {
+    --glass: rgba(12, 20, 36, 0.92);
+    --glass-strong: rgba(12, 20, 36, 0.96);
+  }
+}

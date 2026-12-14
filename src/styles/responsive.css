@@ -1,0 +1,422 @@
+/* ==========================================================================
+   MOOD SYNC — RESPONSIVE DESIGN (Mobile-First)
+   Breakpoints: 320px, 425px, 768px, 1024px, 1440px+
+   Zero horizontal overflow guarantee
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. PHONES + TABLETS (up to 1023px): header keeps search and one menu button;
+      the secondary actions move into the menu sheet (section links stay visible on tablets)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  #btnOpenCommandPalette,
+  #btnFocusMode,
+  #btnThemeCustomizer,
+  #btnShortcutsHelp {
+    display: none;
+  }
+
+  .header-menu-btn {
+    display: inline-flex;
+  }
+
+  /* "Expand Deck" duplicates the menu's Turntable link and crowds the mini player */
+  .mini-actions-right .btn-secondary {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. MOBILE BASELINE (320px - 767px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  :root {
+    --header-height: 64px;
+    --mini-player-height: 72px;
+  }
+
+  .app-container {
+    padding: 0 var(--space-md);
+    padding-bottom: calc(var(--mini-player-height) + var(--space-2xl));
+  }
+
+  .site-header {
+    padding: 0 var(--space-xs);
+  }
+
+  .nav-links {
+    display: none; /* Lives in the menu sheet on phones */
+  }
+
+  .header-inner {
+    padding: 0 var(--space-md);
+  }
+
+  /* Dialogs become bottom sheets: reachable by thumb, with room for the home indicator */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-dialog {
+    max-width: none !important;
+    max-height: 88vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .modal-header {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .modal-body {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+
+  /* Mood map: square plane so the corners have room */
+  .mood-map-grid-wrap {
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+  }
+
+  .map-quadrant-label {
+    font-size: 0.78rem;
+  }
+
+  .label-top-left, .label-top-right { top: 10px; }
+  .label-bottom-left, .label-bottom-right { bottom: 28px; }
+  .label-top-left, .label-bottom-left { left: 10px; }
+  .label-top-right, .label-bottom-right { right: 10px; }
+
+  .map-axis-title {
+    font-size: 0.68rem;
+  }
+
+  /* Narrow plane: the selection strip under the map names the record, so floating tooltips
+     (which would clip at the edges) stay out of the way */
+  .map-node-tooltip {
+    display: none;
+  }
+
+  /* The corner labels already name the energy direction; the title would collide with them */
+  .map-axis-title-y {
+    display: none;
+  }
+
+  /* Transport: primary row centred, secondary options beneath it */
+  .playback-controls-row {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .transport-primary {
+    gap: var(--space-lg);
+  }
+
+  .transport-secondary {
+    padding-left: 0;
+    border-left: none;
+    gap: var(--space-md);
+  }
+
+  .flow-switch {
+    justify-self: stretch;
+  }
+
+  .flow-btn {
+    flex: 1;
+    padding: 8px 6px;
+  }
+
+  .turntable-layout {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-xl);
+  }
+
+  .turntable-deck {
+    max-width: none;
+    padding: var(--space-md);
+  }
+
+  .turntable-platter {
+    --vinyl-size: 226px;
+    width: 240px;
+    height: 240px;
+  }
+
+  .turntable-layout {
+    --deck-width: 358px;
+    grid-template-areas: "deck" "info" "rail";
+  }
+
+  /* Inside the glass window there is no room for a second cover beside Up next, and the mini
+     player already shows what's spinning: Up next and its flows take the full width */
+  .sleeve-rail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  .sleeve-rail .now-sleeve {
+    display: none;
+  }
+
+  .flow-switch {
+    width: 100%;
+  }
+
+  .mood-meter {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .tonearm-assembly {
+    top: 8px;
+    right: 12px;
+    width: 80px;
+    height: 210px;
+    transform-origin: 40px 30px;
+  }
+
+  .tonearm-base {
+    top: 10px;
+    left: 20px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .tonearm-wand {
+    top: 30px;
+    left: 36px;
+    width: 5px;
+    height: 140px;
+  }
+
+  .tonearm-headshell {
+    left: -7px;
+    width: 18px;
+    height: 36px;
+  }
+
+  .current-track-title {
+    font-size: 1.6rem;
+  }
+
+  .current-track-artist {
+    font-size: 1.1rem;
+  }
+
+  .volume-control-wrap {
+    display: none; /* Collapsed on small mobile for clean layout */
+  }
+
+  .mood-map-grid-wrap {
+    min-height: 280px;
+  }
+
+  .personality-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Mini player: title, play/pause and queue within thumb reach */
+  .mini-player-bar {
+    padding: 0 var(--space-md);
+  }
+
+  .mini-player-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--space-sm);
+  }
+
+  .mini-track-info {
+    min-width: 0;
+  }
+
+  .mini-text-wrap {
+    min-width: 0;
+  }
+
+  .mini-track-title,
+  .mini-track-artist {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini-scrub-bar,
+  #miniBtnPrev,
+  #miniBtnNext,
+  #miniBtnLike {
+    display: none;
+  }
+
+  /* The full-width deck would cover the vertical sign; the loader and Afterlight keep the Japanese */
+  .jp-vertical {
+    display: none;
+  }
+
+  /* Two sleeves per row: a one-column shelf of 4 was a very long scroll */
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .history-item {
+    grid-template-columns: 40px 1fr auto;
+  }
+
+  .history-item .badge-mood,
+  .history-item .history-duration {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. TABLET (768px - 1023px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .turntable-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "deck" "info" "rail";
+    gap: var(--space-2xl);
+  }
+
+  .turntable-deck-container {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .mini-player-inner {
+    grid-template-columns: 220px 1fr 180px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. DESKTOP & WIDE SCREENS (1024px+)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .turntable-hero {
+    min-height: 85vh;
+  }
+
+  /* Deck column is exactly the deck; the pair is centred so no dead gutter opens between them */
+  .turntable-layout {
+    grid-template-columns: var(--deck-width) minmax(0, 600px);
+    justify-content: center;
+    column-gap: var(--space-3xl);
+  }
+}
+
+/* Desktop: tighter gaps keep the transport on one row where it fits */
+@media (min-width: 1024px) {
+  .playback-controls-row {
+    column-gap: var(--space-md);
+  }
+
+  .transport-secondary {
+    padding-left: var(--space-md);
+  }
+}
+
+/* Below that it wraps, so the second row starts flush, without the divider */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .transport-secondary {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. TOUCH OPTIMIZATIONS
+   -------------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  .scrub-bar-container {
+    height: 32px;
+  }
+
+  .btn-icon,
+  .btn-transport {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .map-track-node {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Small visible marks, full-size touch targets */
+  .map-track-node::before,
+  .speed-badge::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+  }
+
+  .speed-badge {
+    position: relative;
+    padding: 6px 10px;
+  }
+
+  .up-next-edit {
+    padding: 10px 8px;
+  }
+
+  .flow-btn {
+    min-height: 40px;
+  }
+}
+
+/* ==========================================================================
+   Touch: every control is at least 44px to a fingertip. Compact marks keep their
+   drawn size and grow an invisible hit area instead.
+   ========================================================================== */
+@media (max-width: 767px), (pointer: coarse) {
+  .skip-link,
+  .brand-logo,
+  .link-btn,
+  .up-next-edit,
+  .flow-btn,
+  .btn-primary,
+  .btn-secondary,
+  #miniBtnQueue {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-logo,
+  .link-btn,
+  .up-next-edit {
+    justify-content: flex-start;
+  }
+
+  #miniBtnQueue {
+    min-width: 44px;
+  }
+
+  /* The 33/45 chips already carry a hit area (see the touch block above) */
+  .current-track-artist {
+    position: relative;
+  }
+
+  .current-track-artist::after {
+    content: '';
+    position: absolute;
+    inset: -11px -4px;
+  }
+
+  /* The scrubber keeps its thin rail; the touch band around it is 44px tall */
+  .scrub-bar-container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
