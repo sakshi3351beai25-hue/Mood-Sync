@@ -1,0 +1,774 @@
+/* ==========================================================================
+   Classes that replaced the static site's inline styles when the UI moved to
+   React components. Values are the originals.
+   ========================================================================== */
+
+/* Record wall */
+.sleeve-album-count {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+}
+
+.sleeve-mood-badge {
+  margin-top: 4px;
+  width: fit-content;
+  font-size: 0.65rem;
+}
+
+/* Session history rows */
+.history-play {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.history-sub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.history-item .badge-mood {
+  font-size: 0.7rem;
+}
+
+.history-duration,
+.history-time {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+}
+
+.history-time {
+  color: var(--color-deep);
+}
+
+/* Up next, search results and album rows */
+.queue-group {
+  margin-bottom: var(--space-md);
+}
+
+.queue-group-label {
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.queue-group-label.is-current {
+  color: var(--color-deep);
+}
+
+.queue-now-mark {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--rose-ink);
+}
+
+.queue-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.queue-item-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.queue-item-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.queue-item-time,
+.queue-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.queue-item .badge-mood {
+  font-size: 0.65rem;
+}
+
+.queue-empty {
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-text-light);
+}
+
+.btn-remove {
+  font-size: 0.8rem;
+  padding: 4px;
+}
+
+/* Album dialog */
+.album-intro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.album-intro-cover {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.album-intro-text {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.album-track-meta {
+  cursor: pointer;
+}
+
+.album-track-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.album-track-actions .btn-add-q {
+  padding: 4px 8px;
+}
+
+.album-track-actions .btn-play-track {
+  padding: 4px;
+}
+
+/* Mood map tooltip */
+.map-node-figures {
+  font-size: 0.75rem;
+}
+
+/* Past sessions: one quiet row each, opening to the records played */
+.session-history-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.session-history-head .session-history-title {
+  margin-bottom: 0;
+}
+
+.past-session {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.past-session summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.past-session summary:hover {
+  background: var(--color-surface-hover);
+}
+
+.past-session summary:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+
+.past-session-name {
+  font-weight: 700;
+}
+
+.past-session-meta,
+.past-session-figures {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.past-session-body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md) var(--space-md);
+}
+
+.past-session-list {
+  display: grid;
+  gap: var(--space-xs);
+  padding-left: var(--space-lg);
+}
+
+.past-session-play {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.past-session-play:hover {
+  text-decoration: underline;
+}
+
+/* Mood card: the picture shown is the picture downloaded */
+.share-card-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(56vh, 520px);
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.share-actions-row {
+  flex-wrap: wrap;
+}
+
+/* Appearance panel */
+.appearance-choice {
+  justify-self: start;
+  align-self: flex-start;
+}
+
+/* Petals in front of the glass thin out with the mood's weather */
+.petals {
+  opacity: var(--petal-amount, 1);
+  transition: opacity 2s ease-out;
+}
+
+.share-main {
+  flex: 1;
+}
+
+/* Six sections in the bar: tighter links, and the command button is just its shortcut */
+.nav-links {
+  gap: 0;
+}
+
+.nav-link {
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  #btnShortcutsHelp {
+    display: none; /* the ? key and the command list still open it */
+  }
+}
+
+#btnOpenCommandPalette {
+  padding: 9px 12px;
+}
+
+#btnOpenCommandPalette .kbd-hint {
+  margin-left: 0;
+}
+
+/* Tablets have room for the bar only without the links, which the menu holds */
+@media (max-width: 1023px) {
+  .site-nav {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The mood journey
+   -------------------------------------------------------------------------- */
+.journey-layout,
+.diary-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.journey-side {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+.mood-picker {
+  border: none;
+  min-width: 0;
+}
+
+.mood-picker legend {
+  margin-bottom: var(--space-xs);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.mood-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.mood-chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-main);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.mood-chip:hover {
+  background: var(--color-surface-hover);
+}
+
+.mood-chip[aria-pressed="true"] {
+  background: var(--color-deep);
+  border-color: var(--color-deep);
+  color: var(--color-on-deep);
+}
+
+.mood-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.journey-go {
+  min-height: 46px;
+}
+
+.journey-ends {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--color-text-main);
+}
+
+.journey-note {
+  font-size: 0.9rem;
+}
+
+.journey-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.journey-axis {
+  stroke: var(--color-border);
+}
+
+.journey-axis-label {
+  font-size: 11px;
+  fill: var(--color-text-light);
+}
+
+.journey-other {
+  fill: var(--color-text-light);
+  opacity: 0.35;
+}
+
+.journey-line {
+  fill: none;
+  stroke: var(--color-text-main);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.journey-ring {
+  stroke: var(--color-text-main);
+  stroke-width: 1;
+}
+
+.journey-paper {
+  fill: var(--color-surface-elevated);
+}
+
+.journey-stop text {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--color-text-main);
+}
+
+.journey-halo {
+  fill: none;
+  stroke: var(--butter-gold);
+  stroke-width: 4;
+}
+
+.journey-stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-xs) var(--space-lg);
+  margin-top: var(--space-md);
+  list-style: none;
+  counter-reset: stop;
+}
+
+.journey-stops li {
+  display: grid;
+  grid-template-columns: 1.2em 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-xs);
+  counter-increment: stop;
+}
+
+.journey-stops li::before {
+  content: counter(stop);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.journey-stops li[aria-current] .journey-stop-title {
+  font-weight: 800;
+}
+
+.journey-stop-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-main);
+}
+
+.journey-rail {
+  margin-top: var(--space-2xs);
+  font-size: 0.85rem;
+}
+
+.journey-rail a {
+  color: var(--sky-deep);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   The mood diary and the week
+   -------------------------------------------------------------------------- */
+.diary-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.diary-stepper .btn-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.diary-stepper .btn-icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.diary-period {
+  font-size: 1.15rem;
+}
+
+.diary-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: var(--space-md);
+}
+
+.diary-weekday {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.diary-day {
+  position: relative;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 58px;
+  padding: 4px 2px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--color-text-main);
+  background: var(--color-surface);
+}
+
+/* Mood colours carry dark ink in both themes */
+.diary-day.has-plays {
+  background: color-mix(in srgb, var(--day-mood) 72%, white);
+  color: var(--on-butter);
+}
+
+.diary-day:hover:not(:disabled) {
+  border-color: var(--color-text-main);
+}
+
+.diary-day:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.diary-day[aria-pressed="true"] {
+  outline: 3px solid var(--color-text-main);
+  outline-offset: 1px;
+}
+
+.diary-day:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.diary-number {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.diary-day.is-today .diary-number {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.diary-mood {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.68rem;
+}
+
+.diary-note-mark {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.diary-detail {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.diary-plays {
+  max-height: 270px;
+  overflow-y: auto;
+}
+
+.diary-note {
+  display: grid;
+  gap: var(--space-2xs);
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.diary-note textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-main);
+  font: 400 1rem/1.5 var(--font-sans);
+  resize: vertical;
+}
+
+.diary-note textarea::placeholder {
+  color: var(--color-text-light);
+}
+
+.diary-note textarea:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.diary-sample-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.diary-week {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.diary-week-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: end;
+}
+
+.week-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-xs);
+  height: 160px;
+  list-style: none;
+}
+
+.week-bars li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.week-bar {
+  width: 100%;
+  max-width: 52px;
+  border: 1px solid var(--color-text-muted);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+
+.week-bar[style*="height: 0px"] {
+  border: none;
+}
+
+.week-value {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-main);
+}
+
+.week-day {
+  width: 100%;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.week-words {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: start;
+}
+
+.week-words .btn-primary {
+  margin-top: var(--space-xs);
+}
+
+@media (max-width: 1023px) {
+  .journey-layout,
+  .diary-layout,
+  .diary-week-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+/* On phones the colour and the day's label say enough; names don't fit a seventh of the screen */
+@media (max-width: 600px) {
+  .diary-mood {
+    display: none;
+  }
+
+  .diary-day {
+    min-height: 46px;
+  }
+
+  .diary-grid {
+    gap: 4px;
+  }
+}
+
+.journey-past-title {
+  font-size: 1rem;
+  margin-bottom: var(--space-2xs);
+}
+
+.journey-past {
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Account
+   -------------------------------------------------------------------------- */
+.account-form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.account-field {
+  display: grid;
+  gap: var(--space-2xs);
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.account-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-main);
+  font: 400 1rem var(--font-sans);
+}
+
+.account-field small,
+.account-small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.account-form .btn-primary {
+  min-height: 46px;
+}
+
+.account-error {
+  color: var(--rose-ink);
+  font-weight: 600;
+}
+
+.account-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.account-delete {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.account-delete summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.account-delete .account-form {
+  margin-top: var(--space-sm);
+}
+
+/* Phones: the menu holds the account, as the header has room for three buttons */
+@media (max-width: 767px) {
+  #btnAccount {
+    display: none;
+  }
+}
