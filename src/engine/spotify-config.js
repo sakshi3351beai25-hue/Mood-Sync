@@ -16,7 +16,7 @@ export const SPOTIFY_CLIENT_ID = '00e69e3e00e742008eddec0a3aab7942';
 // Addresses registered as Redirect URIs on the Spotify app. Anywhere else, Connect explains that
 // Spotify isn't set up there instead of sending people to an error page. After putting the site
 // online, register its address in the Spotify dashboard and add it here too.
-export const SPOTIFY_SITES = ['http://127.0.0.1:8795/'];
+export const SPOTIFY_SITES = ['http://127.0.0.1:8795/', 'https://mood-sync-pink.vercel.app/'];
 
 // Must match a Redirect URI registered on the app exactly. Defaults to the page you're on.
 export const SPOTIFY_REDIRECT_URI = '';
